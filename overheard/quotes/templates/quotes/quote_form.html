@@ -1,0 +1,21 @@
+{% extends "quotes/base.html" %}
+
+{% block title %}Post a quote — Overheard{% endblock %}
+{% block tagline %}post something you heard{% endblock %}
+
+{% block content %}
+  <form method="post" class="form">
+    {% csrf_token %}
+    {% for field in form %}
+      <div class="field">
+        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+        {{ field }}
+        {% if field.errors %}<div class="err">{{ field.errors|striptags }}</div>{% endif %}
+      </div>
+    {% endfor %}
+    <div class="actions">
+      <a class="cancel" href="{% url 'quotes:list' %}">Cancel</a>
+      <button class="btn" type="submit">Publish</button>
+    </div>
+  </form>
+{% endblock %}

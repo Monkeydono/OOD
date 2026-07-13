@@ -1,0 +1,42 @@
+{% extends "quotes/base.html" %}
+
+{% block content %}
+  <div class="toolbar">
+    <nav class="filters">
+      <a href="{% url 'quotes:list' %}" class="{% if not active_location %}active{% endif %}">All</a>
+      {% for loc in locations %}
+        <span class="sep">/</span>
+        <a href="{% url 'quotes:list' %}?location={{ loc|urlencode }}"
+           class="{% if loc == active_location %}active{% endif %}">{{ loc }}</a>
+      {% endfor %}
+    </nav>
+    <a class="post-link" href="{% url 'quotes:create' %}">Post a quote</a>
+  </div>
+
+  {% for quote in quotes %}
+    <article class="entry">
+      <div class="body">
+        <blockquote>&ldquo;{{ quote.text }}&rdquo;</blockquote>
+        <div class="meta">
+          <span class="place">{{ quote.location }}</span>
+          &nbsp;&middot;&nbsp; {{ quote.submitted_by }}
+          &nbsp;&middot;&nbsp; {{ quote.created_at|date:"j M Y" }}
+        </div>
+      </div>
+      <div class="vote">
+        <form method="post" action="{% url 'quotes:upvote' quote.pk %}">
+          {% csrf_token %}
+          <button type="submit">
+            <span class="caret">&#9650;</span>
+            <span class="count">{{ quote.upvotes }}</span>
+          </button>
+        </form>
+      </div>
+    </article>
+  {% empty %}
+    <div class="empty">
+      <p>Nothing here yet.</p>
+      <a class="post-link" href="{% url 'quotes:create' %}">Post the first quote</a>
+    </div>
+  {% endfor %}
+{% endblock %}
