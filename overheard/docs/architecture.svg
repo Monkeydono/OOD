@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="610" viewBox="0 0 780 610" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L9,4 L0,8 Z" fill="#555555"/>
+    </marker>
+  </defs>
+
+  <rect width="780" height="610" fill="#ffffff"/>
+  <text x="390" y="30" text-anchor="middle" font-size="18" font-weight="bold" fill="#222222">Overheard — System Architecture</text>
+
+  <!-- Browser -->
+  <rect x="70" y="50" width="220" height="60" rx="8" fill="#e3f2fd" stroke="#1976d2" stroke-width="1.5"/>
+  <text x="180" y="77" text-anchor="middle" font-size="14" font-weight="bold" fill="#0d47a1">Browser</text>
+  <text x="180" y="96" text-anchor="middle" font-size="12" fill="#0d47a1">web app (wants HTML)</text>
+
+  <!-- Postman -->
+  <rect x="490" y="50" width="220" height="60" rx="8" fill="#e3f2fd" stroke="#1976d2" stroke-width="1.5"/>
+  <text x="600" y="77" text-anchor="middle" font-size="14" font-weight="bold" fill="#0d47a1">Postman / program</text>
+  <text x="600" y="96" text-anchor="middle" font-size="12" fill="#0d47a1">web service (wants JSON)</text>
+
+  <!-- URLs -->
+  <rect x="280" y="163" width="220" height="60" rx="8" fill="#f5f5f5" stroke="#616161" stroke-width="1.5"/>
+  <text x="390" y="189" text-anchor="middle" font-size="14" font-weight="bold" fill="#212121">URLs</text>
+  <text x="390" y="208" text-anchor="middle" font-size="11" fill="#555555">core/urls.py, quotes/urls.py</text>
+
+  <!-- Views -->
+  <rect x="280" y="268" width="220" height="68" rx="8" fill="#f5f5f5" stroke="#616161" stroke-width="1.5"/>
+  <text x="390" y="293" text-anchor="middle" font-size="14" font-weight="bold" fill="#212121">Views</text>
+  <text x="390" y="311" text-anchor="middle" font-size="11" fill="#555555">quotes/views.py</text>
+  <text x="390" y="327" text-anchor="middle" font-size="11" fill="#555555">list · create · upvote · api</text>
+
+  <!-- Model -->
+  <rect x="120" y="388" width="200" height="62" rx="8" fill="#f5f5f5" stroke="#616161" stroke-width="1.5"/>
+  <text x="220" y="414" text-anchor="middle" font-size="14" font-weight="bold" fill="#212121">Model</text>
+  <text x="220" y="433" text-anchor="middle" font-size="11" fill="#555555">Quote (ORM)</text>
+
+  <!-- Response -->
+  <rect x="440" y="382" width="270" height="74" rx="8" fill="#f5f5f5" stroke="#616161" stroke-width="1.5"/>
+  <text x="575" y="405" text-anchor="middle" font-size="13" font-weight="bold" fill="#212121">Response</text>
+  <text x="575" y="424" text-anchor="middle" font-size="11" fill="#555555">Template (HTML) -&gt; Browser</text>
+  <text x="575" y="442" text-anchor="middle" font-size="11" fill="#555555">JsonResponse (JSON) -&gt; Postman</text>
+
+  <!-- SQLite cylinder -->
+  <ellipse cx="210" cy="560" rx="80" ry="13" fill="#fff3e0" stroke="#e65100" stroke-width="1.5"/>
+  <rect x="130" y="505" width="160" height="55" fill="#fff3e0" stroke="none"/>
+  <line x1="130" y1="505" x2="130" y2="560" stroke="#e65100" stroke-width="1.5"/>
+  <line x1="290" y1="505" x2="290" y2="560" stroke="#e65100" stroke-width="1.5"/>
+  <ellipse cx="210" cy="505" rx="80" ry="13" fill="#fff3e0" stroke="#e65100" stroke-width="1.5"/>
+  <text x="210" y="532" text-anchor="middle" font-size="14" font-weight="bold" fill="#e65100">SQLite</text>
+  <text x="210" y="550" text-anchor="middle" font-size="11" fill="#e65100">db.sqlite3</text>
+
+  <!-- arrows -->
+  <line x1="180" y1="110" x2="338" y2="162" stroke="#555555" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="600" y1="110" x2="442" y2="162" stroke="#555555" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="390" y1="223" x2="390" y2="266" stroke="#555555" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="338" y1="336" x2="242" y2="386" stroke="#555555" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="442" y1="336" x2="548" y2="380" stroke="#555555" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="220" y1="450" x2="214" y2="490" stroke="#555555" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- edge labels -->
+  <text x="238" y="132" text-anchor="middle" font-size="11" fill="#777777">HTTP</text>
+  <text x="542" y="132" text-anchor="middle" font-size="11" fill="#777777">HTTP</text>
+  <text x="252" y="360" text-anchor="middle" font-size="11" fill="#777777">read / write</text>
+  <text x="512" y="358" text-anchor="middle" font-size="11" fill="#777777">build</text>
+  <text x="258" y="475" text-anchor="middle" font-size="11" fill="#777777">via ORM</text>
+
+  <text x="390" y="595" text-anchor="middle" font-size="12" fill="#444444">Same data returns as HTML (to Browser) or JSON (to Postman), depending on who asked.</text>
+</svg>
